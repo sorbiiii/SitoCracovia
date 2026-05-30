@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memoria — Auschwitz &amp; Birkenau · Cracovia 2026</title>
+  <meta name="description" content="La visita ai campi di concentramento di Auschwitz e Birkenau. Un confronto necessario con la memoria dell'Olocausto." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🕯️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <style>
+    body {
+      background: var(--cold-dark);
+    }
+    nav {
+    }
+
+    .cold-section {
+      background: var(--cold-dark);
+      color: var(--cold-text);
+    }
+    .cold-section .section-label { color: #4A7C9E; }
+    .cold-section .section-label::before { background: #4A7C9E; }
+    .cold-section .section-title { color: #C8D8E4; }
+    .cold-section .section-body { color: var(--cold-muted); }
+
+    .btn-cold {
+      background: transparent;
+      color: #4A7C9E;
+      border: 1px solid rgba(74,124,158,0.4);
+    }
+    .btn-cold::before { background: rgba(74,124,158,0.08); }
+    .btn-cold:hover { color: #B0C4D4; }
+
+    .badge-cold {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid rgba(74,124,158,0.3);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #4A7C9E;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    .numbers-bar {
+      display: flex;
+      background: var(--cold-mid);
+      border-top: 1px solid rgba(74,124,158,0.1);
+      border-bottom: 1px solid rgba(74,124,158,0.1);
+    }
+
+    .parallax-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-text {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .doc-text .section-body {
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .cold-rule {
+      width: 40px; height: 1px;
+      background: rgba(74,124,158,0.5);
+      margin: 30px auto;
+    }
+
+    .memorial-sep {
+      height: 120px;
+      background: linear-gradient(to bottom, var(--cold-dark), var(--cold-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .memorial-sep-text {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(74,124,158,0.5);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .testimonial-item {
+      background: rgba(255,255,255,0.015);
+      border: 1px solid rgba(74,124,158,0.1);
+      padding: 48px 36px;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .testimonial-item:hover {
+      background: rgba(29,58,85,0.08);
+      border-color: rgba(74,124,158,0.2);
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: #B0C4D4;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .testimonial-source {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4A7C9E;
+    }
+
+    .candle {
+      display: inline-block;
+      animation: candleFlicker 2s ease-in-out infinite;
+    }
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.7; transform: scale(0.97); }
+    }
+
+    footer {
+      background: var(--cold-dark);
+      border-top-color: rgba(74,124,158,0.1);
+    }
+    .footer-brand { color: #4A7C9E !important; }
+    .footer-dates { color: #4A7C9E !important; }
+    .footer-links a:hover { color: #B0C4D4 !important; }
+
+    @media (max-width: 700px) {
+      .testimonial-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="page-memoria">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div id="scroll-progress" style="background: #4A7C9E" aria-hidden="true"></div>
+
+  <div id="loader" role="status" aria-label="Caricamento">
+    <div class="loader-logo" style="color: #4A7C9E;">Memoria</div>
+    <div class="loader-bar-wrap" style="background: rgba(74,124,158,0.2)">
+      <div class="loader-bar" style="background: #4A7C9E;"></div>
+    </div>
+  </div>
+
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <nav aria-label="Navigazione principale">
+    <a href="index.html" class="nav-logo">Cracovia <span>2026</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cracovia.html">La Città</a></li>
+      <li><a href="memoria.html" class="active">Memoria</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Apri menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="nav-mobile" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="cracovia.html">La Città</a>
+    <a href="memoria.html">Memoria</a>
+  </div>
+
+  <!-- HERO — solo questa parte è stata corretta -->
+  <section class="hero memoria-hero">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- ✦ IMMAGINE HERO AUSCHWITZ -->
+      <img src="auschwitz-cancello.jpg" alt="Cancello di Auschwitz" class="hero-bg-img" />
+    </div>
+    <div class="hero-overlay" style="background: linear-gradient(to bottom, rgba(4,8,12,0.5) 0%, rgba(4,8,12,0.2) 40%, rgba(4,8,12,0.8) 80%, rgba(4,8,12,1.0) 100%);"></div>
+
+    <div class="fog-layer" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" style="color: #4A7C9E; letter-spacing: 0.5em;">26 Marzo 2026</p>
+      <h1 class="hero-title" style="color: #C8D8E4;">
+        La memoria<br/>
+        <em style="color: #6A9CB8;">non può tacere</em>
+      </h1>
+      <p class="hero-subtitle" style="color: var(--cold-muted);">
+        Auschwitz e Birkenau. Due nomi che il mondo non può e non deve dimenticare.
+        Siamo stati là. Abbiamo visto.
+      </p>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line" style="background: linear-gradient(to bottom, #4A7C9E, transparent);"></div>
+      <span class="scroll-label" style="color: #4A7C9E;">Scorri</span>
+    </div>
+  </section>
+
+  <div class="fact-strip">
+    <div class="fact-item reveal delay-1">
+      <span class="fact-number" data-count="1100000">0</span>
+      <span class="fact-label">Vittime stimate ad Auschwitz</span>
+    </div>
+    <div class="fact-item reveal delay-2">
+      <span class="fact-number" data-count="90">0</span>
+      <span class="fact-label">% vittime ebree</span>
+    </div>
+    <div class="fact-item reveal delay-3">
+      <span class="fact-number" data-count="40">0</span>
+      <span class="fact-label">Sotto-campi del complesso</span>
+    </div>
+    <div class="fact-item reveal delay-4">
+      <span class="fact-number" data-count="1945">0</span>
+      <span class="fact-label">Anno della liberazione</span>
+    </div>
+  </div>
+
+  <section class="cold-section py-section">
+    <div class="container">
+      <div class="memoria-featured">
+
+        <div class="memoria-featured-content reveal-left">
+          <span class="badge-cold">Auschwitz I</span>
+          <p class="section-label" style="color:#4A7C9E">26 Marzo · Mattina</p>
+          <h2 class="section-title" style="color:#C8D8E4; font-size: clamp(1.8rem, 3.5vw, 3rem);">
+            Il cancello<br/><em style="color:#6A9CB8">di ferro</em>
+          </h2>
+          <div class="memoria-divider"></div>
+          <p class="section-body" style="color: var(--cold-muted);">
+            <em>Arbeit macht frei.</em> "Il lavoro rende liberi." Queste parole,
+            forgiate nel ferro del cancello d'ingresso, sono la prima menzogna
+            che i deportati hanno letto arrivando ad Auschwitz I.
+            Il campo principale fu aperto nel 1940 come campo di prigionia
+            per oppositori politici polacchi, e divenne presto il centro
+            di un sistema di sterminio industriale senza precedenti nella storia.
+          </p>
+          <div class="cold-quote">
+            "Entrare in quel cancello sapendo di potere anche uscire è già un privilegio.
+            Loro non avevano quella certezza. Non l'hanno avuta."
+          </div>
+          <p class="section-body" style="color: var(--cold-muted);">
+            I blocchi di mattoni rossi — un tempo caserme militari polacche —
+            oggi ospitano le mostre permanenti del Museo. I capelli. Le scarpe.
+            Le valigie con i nomi scritti sopra. Oggetti di un quotidiano
+            interrotto con violenza brutale.
+          </p>
+        </div>
+
+        <div class="memoria-img reveal-right">
+          <div class="img-placeholder" style="height:100%; min-height:520px; background: linear-gradient(135deg, #060A0E 0%, #0A1018 60%, #060A0E 100%); border-color: rgba(74,124,158,0.15);">
+            <svg viewBox="0 0 24 24" style="stroke: rgba(74,124,158,0.35)"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="ph-label" style="color: #4A7C9E;"><img src="auschwitz.jpg" alt="Cancello di Auschwitz - Arbeit macht frei" /></span>
+          </div>
+          <div class="fog-layer" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="memorial-sep">
+    <span class="memorial-sep-text">· · · Birkenau · · ·</span>
+  </div>
+
+  <section class="cold-section py-section">
+    <div class="container">
+      <div class="memoria-featured">
+
+        <div class="memoria-img reveal-left">
+          <div class="img-placeholder" style="height:100%; min-height:520px; background: linear-gradient(135deg, #040810 0%, #080C14 60%, #040810 100%); border-color: rgba(74,124,158,0.12);">
+            <svg viewBox="0 0 24 24" style="stroke: rgba(74,124,158,0.3)"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
+            <span class="ph-label" style="color: #4A7C9E;"><img src="birkenau.jpg" alt="Campo di Birkenau - Auschwitz II" /></span>
+          </div>
+          <div class="fog-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="memoria-featured-content reveal-right">
+          <span class="badge-cold">Auschwitz II — Birkenau</span>
+          <p class="section-label" style="color:#4A7C9E">26 Marzo · Pomeriggio</p>
+          <h2 class="section-title" style="color:#C8D8E4; font-size: clamp(1.8rem, 3.5vw, 3rem);">
+            La pianura<br/><em style="color:#6A9CB8">infinita</em>
+          </h2>
+          <div class="memoria-divider"></div>
+          <p class="section-body" style="color: var(--cold-muted);">
+            Birkenau è vasto in un modo che strazia. Oltre 170 ettari di pianura
+            grigia, con i resti delle baracche, i binari del treno che portano
+            direttamente alla porta della morte, e alla fine la rovina delle camere
+            a gas fatte saltare dai nazisti in fuga.
+          </p>
+          <div class="cold-quote">
+            "Guardavo i binari e pensavo: fin qui arrivava il viaggio. Per molti, era l'ultima fermata."
+          </div>
+          <p class="section-body" style="color: var(--cold-muted);">
+            Il silenzio che regna a Birkenau è diverso da qualsiasi altro silenzio.
+            È pesante. Non è il silenzio della natura, è il silenzio di qualcosa che è stato
+            strappato via — le voci, i nomi, le storie di oltre un milione di persone.
+            Stare lì, in piedi su quella terra, è un atto che cambia qualcosa dentro.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cold-section py-section" style="background: var(--cold-mid);">
+    <div class="container">
+      <div style="margin-bottom: 60px; text-align:center">
+        <p class="section-label reveal" style="justify-content:center; color:#4A7C9E">Voci</p>
+        <h2 class="section-title reveal delay-1" style="text-align:center; color:#C8D8E4">
+          Chi ha <em style="color:#6A9CB8">vissuto</em> e testimoniato
+        </h2>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-item reveal delay-1">
+          <p class="testimonial-quote">
+            "Non cercate di capire. Comprendere questo è impossibile e sarebbe persino irrispettoso per le vittime. Ciò che è accaduto qui non si può capire, si può solo testimoniare."
+          </p>
+          <span class="testimonial-source">Elie Wiesel — Sopravvissuto, scrittore, Premio Nobel per la Pace 1986</span>
+        </div>
+        <div class="testimonial-item reveal delay-2">
+          <p class="testimonial-quote">
+            "Se capire è impossibile, conoscere è necessario, perché ciò che è successo può ritornare, le coscienze possono nuovamente essere sedotte ed oscurate: anche le nostre."
+          </p>
+          <span class="testimonial-source">Primo Levi — Se questo è un uomo, 1947</span>
+        </div>
+        <div class="testimonial-item reveal delay-3">
+          <p class="testimonial-quote">
+            "Ho visto quello che l'uomo può fare a un altro uomo quando smette di vederlo come uguale a sé. È per questo che la memoria non è un optional: è l'unica difesa che abbiamo."
+          </p>
+          <span class="testimonial-source">Riflessione di un sopravvissuto</span>
+        </div>
+        <div class="testimonial-item reveal delay-4">
+          <p class="testimonial-quote">
+            "Un popolo che non conosce la propria storia è condannato a riviverla. Venire qui, vedere questi luoghi, toccare questi muri è il contrario dell'oblio."
+          </p>
+          <span class="testimonial-source">Guida del Museo di Auschwitz-Birkenau</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cold-section py-section">
+    <div class="container">
+      <div class="doc-text">
+        <p class="section-label reveal" style="justify-content:center; color:#4A7C9E">Il nostro punto di vista</p>
+        <h2 class="section-title reveal delay-1" style="text-align:center; color:#C8D8E4">
+          Quello che abbiamo<br/><em style="color:#6A9CB8">portato a casa</em>
+        </h2>
+        <div class="cold-rule reveal delay-2"></div>
+        <p class="section-body reveal delay-2" style="text-align:center; margin:0 auto">
+          Uscire da Birkenau dopo ore passate a camminare tra i resti del campo
+          è un'esperienza difficile da descrivere. Non c'è la parola giusta.
+          C'è qualcosa che si restringe nel petto e non si allarga facilmente.
+        </p>
+        <p class="section-body reveal delay-3" style="text-align:center; margin:20px auto 0">
+          Abbiamo parlato poco, nel pomeriggio. Ognuno aveva bisogno di elaborare
+          a modo suo. A cena, qualcuno ha cominciato a raccontare quello che aveva visto,
+          cosa lo aveva colpito di più. Le scarpe dei bambini. I pannelli con le fotografie
+          dei deportati. La lunghezza dei binari.
+        </p>
+        <p class="section-body reveal delay-4" style="text-align:center; margin:20px auto 0">
+          Questa gita ci ha regalato un prima e un dopo. La storia non è più solo
+          un libro di testo. Adesso ha un odore, un silenzio, una luce grigia.
+          Ha un peso.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="memory-final" id="memoria-finale">
+    <div class="memory-final-content">
+      <span class="candle" style="font-size:2rem; display:block; margin-bottom:30px;"></span>
+
+      <div class="memory-line"></div>
+
+      <blockquote class="memory-big-quote">
+        "Chi dimentica il passato<br/>è condannato a ripeterlo."
+      </blockquote>
+
+      <div class="memory-line"></div>
+
+      <p class="memory-attr">
+        George Santayana · filosofo e poeta · 1905
+      </p>
+
+      <p class="section-body reveal delay-3" style="color: var(--cold-muted); margin: 50px auto 0; text-align:center; max-width:500px">
+        La nostra generazione ha il dovere di portare avanti la memoria.
+        Non come obbligo, ma come scelta consapevole e urgente.
+        <br/><br/>
+        Perché il ricordo è l'unico antidoto all'indifferenza.
+      </p>
+
+      <div style="margin-top: 50px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="cracovia.html" class="btn btn-cold reveal delay-4">
+          <span>← La città</span>
+        </a>
+        <a href="index.html" class="btn btn-cold reveal delay-5">
+          <span>Home</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: var(--cold-dark);">
+    <div class="footer-top">
+      <div class="footer-brand" style="color:#4A7C9E">
+        Cracovia 2026
+        <small>Gita Scolastica · Classe 5G · IIS EINSTEIN</small>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cracovia.html">La Città</a></li>
+        <li><a href="memoria.html">Memoria</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 · Capolavoro — tutti i diritti riservati</span>
+      <span class="footer-dates" style="color:#4A7C9E">26 Marzo 2026 — Auschwitz · Birkenau</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Città — Cracovia 2026</title>
+  <meta name="description" content="I luoghi visitati a Cracovia: Piazza del Mercato, Castello di Wawel, Kazimierz e la Fabbrica di Schindler." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏰</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .hero-bg-placeholder { background: linear-gradient(135deg, #1A1008 0%, #2C1E10 35%, #3A2818 60%, #2A1A08 100%); }
+    .page-cracovia section:not(.hero) { background: var(--dark); }
+    .badge { display: inline-block; padding: 4px 12px; border: 1px solid rgba(200,121,65,0.4); font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm-amber); border-radius: 2px; margin-bottom: 16px; }
+    .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4px; }
+    .gallery-strip-item { aspect-ratio: 1; overflow: hidden; position: relative; }
+    .gallery-strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-smooth); display: block; }
+    .gallery-strip-item:hover img { transform: scale(1.06); }
+    .intro-bar { background: var(--warm-mid); border-top: 1px solid rgba(200,121,65,0.15); border-bottom: 1px solid rgba(200,121,65,0.15); padding: 30px clamp(20px,5vw,60px); display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+    .intro-bar-item { display: flex; align-items: center; gap: 12px; }
+    .intro-bar-icon { font-size: 1.4rem; }
+    .intro-bar-text { font-size: 0.82rem; color: rgba(240,224,200,0.6); letter-spacing: 0.05em; }
+    .intro-bar-text strong { display: block; color: var(--warm-amber); font-weight: 500; font-size: 0.88rem; }
+    .place-card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease-smooth); }
+    .place-card:hover .place-card-img { transform: scale(1.06); }
+    .featured-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease-smooth); }
+    .featured-place:hover .featured-img-wrap img { transform: scale(1.04); }
+    @media (max-width: 600px) { .gallery-strip { grid-template-columns: 1fr 1fr; } .intro-bar { gap: 20px; } }
+  </style>
+</head>
+
+<body class="page-cracovia">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <div id="loader" role="status" aria-label="Caricamento">
+    <div class="loader-logo">Cracovia</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  </div>
+
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <nav aria-label="Navigazione principale">
+    <a href="index.html" class="nav-logo">Cracovia <span>2026</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cracovia.html" class="active">La Città</a></li>
+      <li><a href="memoria.html">Memoria</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Apri menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="nav-mobile" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="cracovia.html">La Città</a>
+    <a href="memoria.html">Memoria</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="cracovia-centro.jpg" alt="Centro storico di Cracovia" class="hero-bg-img" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Cracovia, Polonia · Marzo 2026</p>
+      <h1 class="hero-title">La città,<br/><em>i luoghi, la storia</em></h1>
+      <p class="hero-subtitle">Mille anni di storia vivono nelle strade di Cracovia. Ogni pietra racconta qualcosa.</p>
+      <div class="hero-cta">
+        <a href="#luoghi" class="btn btn-gold">
+          <span>Esplora i luoghi</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scorri</span>
+    </div>
+  </section>
+
+  <div class="intro-bar">
+    <div class="intro-bar-item"><span class="intro-bar-icon"></span><div class="intro-bar-text"><strong>Cracovia, Polonia</strong>Capitale storica del regno polacco</div></div>
+    <div class="intro-bar-item"><span class="intro-bar-icon"></span><div class="intro-bar-text"><strong>UNESCO</strong>Centro storico patrimonio dell'umanità dal 1978</div></div>
+    <div class="intro-bar-item"><span class="intro-bar-icon"></span><div class="intro-bar-text"><strong>25 – 27 Marzo 2026</strong>Tre giorni di esplorazione</div></div>
+    <div class="intro-bar-item"><span class="intro-bar-icon"></span><div class="intro-bar-text"><strong>6 luoghi visitati</strong>Musei, castelli, quartieri storici</div></div>
+  </div>
+
+  <section id="luoghi" class="py-section">
+    <div class="container">
+      <div style="margin-bottom:60px">
+        <p class="section-label reveal">Luoghi visitati</p>
+        <h2 class="section-title reveal delay-1">Le <em>tappe</em> del viaggio</h2>
+        <p class="section-body reveal delay-2" style="margin-top:16px">Ogni luogo ci ha offerto uno sguardo diverso su Cracovia: la sua magnificenza, la sua storia complessa, la sua umanità.</p>
+      </div>
+      <div class="places-grid">
+
+        <div class="place-card reveal delay-1">
+          <img src="piazza-mercato.jpg" alt="Piazza del Mercato" class="place-card-img" />
+          <div class="place-card-overlay">
+            <span class="place-tag">Centro storico</span>
+            <h3 class="place-name">Piazza del Mercato</h3>
+            <p class="place-desc">Una delle piazze medievali più grandi d'Europa, cuore pulsante di Cracovia da oltre 700 anni.</p>
+          </div>
+        </div>
+
+        <div class="place-card reveal delay-2">
+          <img src="wawel.jpg" alt="Castello di Wawel" class="place-card-img" />
+          <div class="place-card-overlay">
+            <span class="place-tag">Patrimonio UNESCO</span>
+            <h3 class="place-name">Castello di Wawel</h3>
+            <p class="place-desc">Il cuore simbolico della Polonia: residenza dei re polacchi per cinque secoli, capolavoro dell'architettura gotica e rinascimentale.</p>
+          </div>
+        </div>
+
+        <div class="place-card reveal delay-3">
+          <img src="kazimierz.jpg" alt="Kazimierz" class="place-card-img" />
+          <div class="place-card-overlay">
+            <span class="place-tag">Quartiere ebraico</span>
+            <h3 class="place-name">Kazimierz</h3>
+            <p class="place-desc">Un quartiere che porta ancora i segni di una cultura millenaria e la cicatrice di una perdita irreparabile.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="featured-place">
+    <div class="featured-img-wrap">
+      <img src="piazza-dettaglio.jpg" alt="Piazza del Mercato di Cracovia" />
+    </div>
+    <div class="featured-content reveal-right">
+      <span class="badge">Rynek Główny</span>
+      <p class="section-label">25 Marzo · Mattina</p>
+      <h2 class="section-title">Piazza del<br/><em>Mercato</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">Arrivare in Rynek Główny è come entrare in un'altra epoca. La piazza, nata nel 1257, è circondata da palazzi barocchi e gotici che raccontano secoli di storia commerciale e culturale. Al centro si erge il Sukiennice, l'antico emporio dei mercanti, oggi museo e galleria d'arte.</p>
+      <p class="section-body" style="margin-top:14px">La Basilica di Santa Maria domina uno degli angoli con la sua asimmetria voluta e il celebre altare di Veit Stoss. Ogni mattina, dal campanile più alto, risuona il <em>hejnał mariacki</em>, la tromba spezzata nel mezzo — in memoria del trombettiere che avvisò la città dell'invasione tartara.</p>
+      <blockquote class="featured-quote">"Una piazza che non dorme mai: la storia vi si affianca senza sforzo alla vita di ogni giorno."</blockquote>
+    </div>
+  </div>
+
+  <div class="featured-place reverse reveal">
+    <div class="featured-img-wrap">
+      <img src="wawel-dettaglio.jpg" alt="Castello di Wawel" />
+    </div>
+    <div class="featured-content">
+      <span class="badge">Zamek Królewski</span>
+      <p class="section-label">25 Marzo · Pomeriggio</p>
+      <h2 class="section-title">Castello<br/><em>di Wawel</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">Su una collina calcarea sopra la Vistola, il complesso del Wawel guarda Cracovia da oltre mille anni. Re e regine di Polonia vi regnarono per cinque secoli: il castello è gotico nelle fondamenta, rinascimentale nell'animo. Le sale degli appartamenti reali conservano ancora arazzi fiamminghi del '500 e armature da battaglia.</p>
+      <p class="section-body" style="margin-top:14px">La Cattedrale del Wawel è il pantheon della nazione: qui riposano i grandi della storia polacca, da Casimiro il Grande a Giovanni Paolo II. Camminare su questi paveri ti fa percepire il peso della storia, la continuità di un popolo che non ha mai smesso di costruire la propria identità.</p>
+      <blockquote class="featured-quote">"Il Wawel non è solo un castello. È la memoria viva di un'intera nazione."</blockquote>
+    </div>
+  </div>
+
+  <section class="py-section" style="background: rgba(42,26,14,0.3);">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <p class="section-label reveal" style="justify-content:center">Kazimierz</p>
+        <h2 class="section-title reveal delay-1" style="text-align:center">Il quartiere <em>che non dimentica</em></h2>
+        <div class="divider reveal delay-2" style="margin:24px auto"></div>
+        <p class="section-body reveal delay-2" style="margin:0 auto; text-align:center">Kazimierz fu per secoli il cuore della vita ebraica in Polonia. Fondato nel 1335 come città separata, divenne uno dei più importanti centri culturali ebraici d'Europa. Prima della Seconda Guerra Mondiale, Cracovia ospitava oltre 65.000 ebrei. Dopo l'Olocausto, ne restarono poche centinaia.</p>
+        <p class="section-body reveal delay-3" style="margin:20px auto 0; text-align:center">Oggi Kazimierz è un quartiere che ha ritrovato vita — caffè, gallerie, musica klezmer nelle stradine lastricate — ma non ha dimenticato. Le sinagoghe restaurate, il cimitero ebraico, le lapidi con nomi che non risuonano più sono lì a ricordare chi era qui prima.</p>
+        <blockquote class="featured-quote reveal delay-4" style="margin-top:40px; max-width:500px; margin-left:auto; margin-right:auto">"Una comunità intera spazzata via. Ricordare è l'unico atto di giustizia che possiamo ancora compiere."</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <div class="featured-place" style="margin-top: 4px;">
+    <div class="featured-img-wrap">
+      <img src="schindler.jpg" alt="Fabbrica di Schindler" />
+    </div>
+    <div class="featured-content reveal-right">
+      <span class="badge">Museo Storico</span>
+      <p class="section-label">27 Marzo · Mattina</p>
+      <h2 class="section-title">Fabbrica<br/><em>di Schindler</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">La fabbrica di smalti di Oskar Schindler a Zabłocie è oggi un museo multimediale che documenta l'occupazione nazista di Cracovia tra il 1939 e il 1945. Non è solo un luogo legato alla storia di Schindler e dei 1.200 ebrei che salvò: è una testimonianza totale di come la città e i suoi abitanti vissero quegli anni di terrore.</p>
+      <p class="section-body" style="margin-top:14px">Le installazioni immersive, le stanze ricostruite, i documenti originali e le voci dei sopravvissuti ti portano dentro quell'epoca. Non esci da quel museo come sei entrato. Non puoi.</p>
+      <blockquote class="featured-quote">"Chi salva una vita, salva il mondo intero."<br/><small style="font-size:0.75rem; opacity:0.6; font-style:normal; letter-spacing:0.1em;">— Talmud babilonese, Sanhedrin</small></blockquote>
+    </div>
+  </div>
+
+  <section class="py-section">
+    <div class="container">
+      <div style="margin-bottom:50px">
+        <p class="section-label reveal">Galleria</p>
+        <h2 class="section-title reveal delay-1">Immagini <em>dal viaggio</em></h2>
+      </div>
+    </div>
+    <div class="gallery-strip">
+      <div class="gallery-strip-item reveal delay-1">
+        <img src="gallery-01.jpg" alt="Museo di Cracovia" />
+      </div>
+      <div class="gallery-strip-item reveal delay-2">
+        <img src="gallery-02.jpg" alt="Dettagli del viaggio" />
+      </div>
+      <div class="gallery-strip-item reveal delay-3">
+        <img src="foto-gruppo-cracovia.jpg" alt="Foto di gruppo a Cracovia" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-section" style="text-align:center; border-top: 1px solid rgba(201,168,76,0.07);">
+    <div class="container">
+      <p class="section-label reveal" style="justify-content:center">Prossima sezione</p>
+      <h2 class="section-title reveal delay-1" style="text-align:center">Auschwitz &amp; Birkenau:<br/><em>la memoria</em></h2>
+      <p class="section-body reveal delay-2" style="text-align:center; margin: 20px auto 40px;">Il giorno più difficile del viaggio. Un luogo che nessuno di noi dimenticherà.</p>
+      <div class="reveal delay-3">
+        <a href="memoria.html" class="btn btn-outline">
+          <span>Vai alla sezione Memoria</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">Cracovia 2026<small>Gita Scolastica · Classe 5G · IIS EINSTEIN</small></div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cracovia.html">La Città</a></li>
+        <li><a href="memoria.html">Memoria</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 · Capolavoro — tutti i diritti riservati</span>
+      <span class="footer-dates">24 — 27 Marzo 2026</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
